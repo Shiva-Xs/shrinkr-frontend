@@ -213,6 +213,7 @@
       --w68: rgba(255, 255, 255, 0.68);
       --w55: rgba(255, 255, 255, 0.55);
       --w42: rgba(255, 255, 255, 0.42);
+      --w50: rgba(255, 255, 255, 0.50);
       --w30: rgba(255, 255, 255, 0.30);
       --w20: rgba(255, 255, 255, 0.20);
       --w14: rgba(255, 255, 255, 0.14);
@@ -396,26 +397,12 @@
       vertical-align: -6px;
       display: inline-block;
       opacity: 0;
-      animation:
-        cursorAppear 0s linear 0.8s forwards,
-        cursorBlink 2.2s step-start 0.8s infinite;
+      animation: cursorAppear 0s linear 0.8s forwards;
     }
 
     @keyframes cursorAppear {
       to {
         opacity: 1;
-      }
-    }
-
-    @keyframes cursorBlink {
-
-      0%,
-      100% {
-        opacity: 1;
-      }
-
-      50% {
-        opacity: 0;
       }
     }
 
@@ -882,6 +869,11 @@
       background: none;
       transition: color 0.16s, border-color 0.16s, background 0.16s;
       white-space: nowrap;
+      font-variant-ligatures: none;
+    }
+
+    #page-manage [hidden] {
+      display: none !important;
     }
 
     .flag:hover {
@@ -1660,7 +1652,7 @@
       font-size: 10px;
       letter-spacing: 0.15em;
       text-transform: uppercase;
-      color: var(--w30);
+      color: var(--w50);
       line-height: 1.6;
     }
 
@@ -1675,7 +1667,7 @@
       margin-top: 12px;
       font-family: var(--sans);
       font-size: 12px;
-      color: var(--w30);
+      color: var(--w50);
       line-height: 1.6;
     }
 
@@ -1689,7 +1681,7 @@
       font-size: 9.5px;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--w30);
+      color: var(--w50);
       display: flex;
       align-items: center;
       gap: 12px;
@@ -1716,7 +1708,7 @@
       font-size: 9.5px;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--w30);
+      color: var(--w50);
       display: flex;
       align-items: center;
       gap: 12px;
@@ -1893,7 +1885,7 @@
     .footer-tagline {
       font-family: var(--mono);
       font-size: 10px;
-      color: var(--w30);
+      color: var(--w50);
       line-height: 1.7;
       letter-spacing: 0.02em;
     }
@@ -1903,7 +1895,7 @@
       font-size: 9px;
       letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--w30);
+      color: var(--w50);
       margin-bottom: 16px;
     }
 
@@ -1941,14 +1933,14 @@
     .footer-copy {
       font-family: var(--mono);
       font-size: 9px;
-      color: var(--w20);
+      color: var(--w42);
       letter-spacing: 0.06em;
     }
 
     .footer-built {
       font-family: var(--mono);
       font-size: 9px;
-      color: var(--w20);
+      color: var(--w42);
       letter-spacing: 0.06em;
     }
 
@@ -2129,6 +2121,11 @@
       .url-field {
         font-size: 16px;
         min-height: 48px;
+      }
+
+      .shorten-btn {
+        margin-left: 10px;
+        width: 96px;
       }
 
       .flags {
@@ -2372,7 +2369,7 @@
               </div>
               <div class="r-pw-hint" id="r-pw-hint" style="display:none">
                 <span class="r-pw-lock">🔒</span>
-                Password-protected — anyone who opens this link will be asked for the password before being redirected.
+                Password-protected. Anyone who opens this link will be asked for the password before being redirected.
               </div>
             </div>
             <div class="r-another-wrap">
@@ -2393,7 +2390,7 @@
           <div class="feature-body">
             Every redirect is served from Redis after the first hit.
             Zero database calls on repeat visits.
-            Click counts buffer atomically — flushed to Postgres
+            Click counts buffer atomically and flush to Postgres
             every 60s via <code>GET</code> + <code>DEL</code>, not per-click.
           </div>
         </div>
@@ -2401,7 +2398,7 @@
       <div class="feature-row reveal-el">
         <div class="feature-name dim">Private</div>
         <div class="feature-right">
-          <div class="feature-title">No account. No data sold. Ever.</div>
+          <div class="feature-title">No account, no email, no profile</div>
           <div class="feature-body">
             No ad network. No analytics resale.
             No email capture. No business model
@@ -2429,7 +2426,7 @@
             Set an expiry date, a click cap, or a password.
             Edit or delete any time using your token.
             Your tokens and link history are stored in your browser.
-            Links live on our server — your identity never does.
+            Links live on our server. Your identity never does.
           </div>
         </div>
       </div>
@@ -2447,7 +2444,7 @@
             No ad networks. No sponsored links.
             No promoted results. Nothing.
           </div>
-          <div class="zero-sub">Not now. Not ever.</div>
+          <div class="zero-sub">No ad script loads on any page.</div>
         </div>
         <div class="zero-item reveal-el" style="transition-delay: 0.08s;">
           <div class="zero-num">0</div>
@@ -2463,11 +2460,11 @@
           <div class="zero-num">0</div>
           <div class="zero-label">
             <strong>Tracking pixels</strong>
-            No analytics.
+            No cookies.
             No session recording.
             No fingerprinting.
           </div>
-          <div class="zero-sub">Built for the open web, not to monetize.</div>
+          <div class="zero-sub">Cloudflare counts page views. Nothing identifies you.</div>
         </div>
       </div>
     </section>
@@ -2475,7 +2472,7 @@
       <div class="how">
         <div class="how-left reveal-el">
           <h2 class="how-label">How it works</h2>
-          <div class="how-heading">Three steps.<br>That's it.</div>
+          <div class="how-heading">Four steps.<br>That's it.</div>
         </div>
         <div class="how-steps">
           <div class="step reveal-el">
@@ -2483,7 +2480,7 @@
             <div class="step-content">
               <div class="step-title">Paste your URL</div>
               <div class="step-body">
-                Drop any URL into the field above — http or https.
+                Drop any http or https URL into the field above.
                 Optionally set an expiry, a click limit, or a password.
               </div>
             </div>
@@ -2505,7 +2502,7 @@
               <div class="step-title">Share it</div>
               <div class="step-body">
                 Copy the link, download a QR code, or open the manage page.
-                Your token is stored in this browser — use it to edit or delete later.
+                Your token is stored in this browser. Use it to edit or delete the link later.
               </div>
             </div>
           </div>
@@ -2588,10 +2585,8 @@
       let raf;
       function tick(ts) {
         ctx.clearRect(0, 0, W, H);
-        const t = ts / 1000;
         pts.forEach(p => {
-          /* pulse opacity gently */
-          const opacity = p.o * (0.55 + 0.45 * Math.sin(t * p.ps + p.po));
+          const opacity = p.o * 0.78;
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
           ctx.fillStyle = `rgba(255,248,230,${opacity.toFixed(3)})`;
@@ -3369,11 +3364,6 @@
               let dy = isCur ? 0 : Math.sin(elapsed * driftSpeed[i] * 0.7 + driftPhaseY[i]) * 0.007;
               let fx_base = bx;
               let fy_base = by;
-              if (isCur) {
-                const blinkOn = (elapsed % 2.2) < 1.1;
-                fx_base = blinkOn ? bx : 9999;
-                fy_base = blinkOn ? by : 9999;
-              }
               let targetOffX = 0, targetOffY = 0;
               if (hasHit) {
                 const px = fx_base + dx;
@@ -3626,7 +3616,7 @@
     });
     function showErr(msg) {
       const el = document.getElementById('err-msg');
-      el.textContent = '— ' + msg;
+      el.textContent = msg;
       el.classList.remove('show');
       void el.offsetWidth;
       el.classList.add('show');
@@ -3647,19 +3637,19 @@
       if (flags.expiry) {
         const d = document.getElementById('in-expiry-date').value;
         const t = document.getElementById('in-expiry-time').value;
-        if (!d) return showErr('— Expiry is enabled but no date was entered. Fill it in or toggle it off.');
+        if (!d) return showErr('Expiry is enabled but no date was entered. Fill it in or toggle it off.');
         const _localDt = new Date(d + 'T' + (t || '00:00') + ':00');
         body.expiresAt = isNaN(_localDt.getTime()) ? (d + 'T' + (t || '00:00') + ':00') : _localDt.toISOString().slice(0, 19);
       }
       if (flags.clicks) {
         const v = parseInt(document.getElementById('in-clicks').value);
-        if (!(v >= 1)) return showErr('— Max clicks is enabled but no value was entered. Fill it in or toggle it off.');
-        if (v > 1000000) return showErr('— Max clicks cannot exceed 1,000,000.');
+        if (!(v >= 1)) return showErr('Max clicks is enabled but no value was entered. Fill it in or toggle it off.');
+        if (v > 1000000) return showErr('Max clicks cannot exceed 1,000,000.');
         body.maxClicks = v;
       }
       if (flags.password) {
         const v = document.getElementById('in-password').value;
-        if (!v) return showErr('— Password is enabled but no password was entered. Fill it in or toggle it off.');
+        if (!v) return showErr('Password is enabled but no password was entered. Fill it in or toggle it off.');
         if (v.length < 4) return showErr('Password must be at least 4 characters.');
         if (v.length > 100) return showErr('Password must be 100 characters or fewer.');
         body.password = v;
@@ -3676,7 +3666,7 @@
         if (!res.ok) throw new Error(data.message || `Server error (${res.status})`);
         showResult(data, url);
       } catch (e) {
-        showErr(e.message || 'Cannot reach backend — is it running?');
+        showErr(e.message || "Can't reach Shrinkr right now. Try again in a minute.");
       } finally {
         setTimeout(() => setBtnLoading(false), 150);
       }
@@ -4049,7 +4039,7 @@
       font-size: 9.5px;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--w30);
+      color: var(--w50);
     }
 
     .c3-heading {
@@ -5589,7 +5579,7 @@
       <div class="ml-empty" id="ml-empty" style="display:none">
         <span class="ml-empty-glyph">∅</span>
         <div class="ml-empty-text">
-          No links yet — shorten something first.<br>
+          No links yet. Shorten something first.<br>
           Links are stored locally. No account required.
         </div>
         <button class="btn-primary" onclick="goHome()">Shorten a link →</button>
@@ -5629,6 +5619,13 @@
           onclick="mgCopyManageUrl()">Copy manage link</button>
       </div>
       <div class="c3-rule"></div>
+      <div id="m-missing" hidden>
+        <div style="font-family:var(--mono);font-size:11px;color:var(--w42);margin-bottom:36px;line-height:2;">
+          There is no link at this address. It may have been deleted, or the URL is mistyped.
+        </div>
+        <button class="btn-primary" onclick="goHome()">Shorten a link →</button>
+      </div>
+      <div id="m-body">
       <div
         style="margin-bottom:18px;padding:11px 14px;border:1px solid rgba(130,210,150,0.12);border-radius:2px;background:rgba(130,210,150,0.03);font-family:var(--mono);font-size:10px;letter-spacing:0.05em;line-height:1.6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
         <span style="color:rgba(130,210,150,0.90);">Manage link contains your token</span><span
@@ -5674,7 +5671,7 @@
       </div>
       <div id="m-unlock-hint"
         style="display:none;margin-bottom:32px;padding:10px 14px;border:1px solid rgba(255,200,80,0.12);border-radius:2px;background:rgba(255,200,80,0.04);font-family:var(--mono);font-size:9.5px;color:rgba(255,200,100,0.65);letter-spacing:0.03em;line-height:1.7;">
-        🔒 Password-protected — share this unlock URL:
+        🔒 Password-protected. Share this unlock URL:
         <span id="m-unlock-url" onclick="mgCopyUnlockUrl(this)" title="Click to copy"
           style="display:block;margin-top:4px;color:rgba(255,220,120,0.9);cursor:pointer;text-decoration:underline;text-decoration-color:rgba(255,200,80,0.3);word-break:break-all;"></span>
       </div>
@@ -5698,7 +5695,7 @@
         <div class="edit-field">
           <label>Clear</label>
           <select id="m-edit-clear">
-            <option value="">— nothing —</option>
+            <option value="">Nothing</option>
             <option value="expiry">Clear expiry</option>
             <option value="clicks">Clear click cap</option>
             <option value="password">Clear password</option>
@@ -5712,6 +5709,7 @@
         <button class="btn-danger" style="margin-left:auto;" onclick="mgConfirmDelete()">Delete →</button>
       </div>
       <div class="c3-msg" id="m-delete-msg" style="margin-bottom:16px; min-height:18px;"></div>
+      </div>
     </div>
   </div>
   <div class="c3-page" id="page-unlock">
@@ -5799,7 +5797,7 @@
       <div class="c3-heading">This link is<br>no longer active.</div>
       <div class="c3-rule"></div>
       <div style="font-family:var(--mono);font-size:11px;color:var(--w42);margin-bottom:36px;line-height:2;">
-        It may have expired, reached its click limit,<br>
+        It may have expired, reached its click limit,
         or been deleted by its creator.
       </div>
     </div>
@@ -6101,6 +6099,13 @@
         }, 400);
       }
     }
+    /* A slug with no link behind it: hide the stats, actions and edit form, which
+       would all fail, and say so plainly instead. */
+    function mgShowMissing(missing) {
+      document.getElementById('m-missing').hidden = !missing;
+      document.getElementById('m-body').hidden = missing;
+      document.getElementById('mg-copy-manage-btn').hidden = missing;
+    }
     async function mgRefreshStats() {
       if (!mgSlug) return;
       const statsGrid = document.getElementById('m-stats');
@@ -6120,18 +6125,20 @@
           if (res.ok) { d = await res.json(); fetchOk = true; }
           else {
             const err = await res.json().catch(() => ({}));
-            document.getElementById('m-orig').textContent = '— ' + (err.message || 'Could not load link.');
+            if (res.status === 404) { mgShowMissing(true); document.getElementById('m-orig').textContent = ''; return; }
+            document.getElementById('m-orig').textContent = (err.message || 'Could not load link.');
             statsGrid.style.opacity = '0.3';
             statsGrid.style.pointerEvents = 'none';
             return;
           }
         } catch (e) {
-          document.getElementById('m-orig').textContent = '— Cannot reach backend.';
+          document.getElementById('m-orig').textContent = "Can't reach Shrinkr right now.";
           statsGrid.style.opacity = '0.3';
           statsGrid.style.pointerEvents = 'none';
           return;
         }
       }
+      mgShowMissing(false);
       statsGrid.style.opacity = '';
       statsGrid.style.pointerEvents = '';
       mgData = d;
@@ -6269,7 +6276,7 @@
     async function mgSaveEdit() {
       const msg = document.getElementById('m-edit-msg');
       if (!mgToken) {
-        showC3Msg(msg, 'err', '— No token found. Open the manage URL with ?token=…');
+        showC3Msg(msg, 'err', 'No token found. Open the manage URL with ?token=…');
         return;
       }
       const body = {};
@@ -6280,22 +6287,22 @@
       const password = document.getElementById('m-edit-password').value;
       const clear = document.getElementById('m-edit-clear').value;
       if (expiry && (clear === 'expiry' || clear === 'both')) {
-        showC3Msg(msg, 'err', '— Cannot set a new expiry and clear expiry at the same time.'); return;
+        showC3Msg(msg, 'err', 'Cannot set a new expiry and clear expiry at the same time.'); return;
       }
       if (clicks >= 1 && (clear === 'clicks' || clear === 'both')) {
-        showC3Msg(msg, 'err', '— Cannot set a new click cap and clear it at the same time.'); return;
+        showC3Msg(msg, 'err', 'Cannot set a new click cap and clear it at the same time.'); return;
       }
       if (password && clear === 'password') {
-        showC3Msg(msg, 'err', '— Cannot set a new password and clear it at the same time.'); return;
+        showC3Msg(msg, 'err', 'Cannot set a new password and clear it at the same time.'); return;
       }
       if (password && password.length < 4) {
-        showC3Msg(msg, 'err', '— Password must be at least 4 characters.'); return;
+        showC3Msg(msg, 'err', 'Password must be at least 4 characters.'); return;
       }
       if (password && password.length > 100) {
-        showC3Msg(msg, 'err', '— Password must be 100 characters or fewer.'); return;
+        showC3Msg(msg, 'err', 'Password must be 100 characters or fewer.'); return;
       }
       if (clicks >= 1 && clicks > 1000000) {
-        showC3Msg(msg, 'err', '— Max clicks cannot exceed 1,000,000.'); return;
+        showC3Msg(msg, 'err', 'Max clicks cannot exceed 1,000,000.'); return;
       }
       if (expiry) body.expiresAt = expiry;
       if (clicks >= 1) body.maxClicks = clicks;
@@ -6304,7 +6311,7 @@
       if (clear === 'clicks' || clear === 'both') body.clearMaxClicks = true;
       if (clear === 'password') body.clearPassword = true;
       if (!Object.keys(body).length) {
-        showC3Msg(msg, 'err', '— Nothing to change.'); return;
+        showC3Msg(msg, 'err', 'Nothing to change.'); return;
       }
       try {
         const res = await fetch(`${API}/api/v1/links/${mgSlug}`, {
@@ -6314,7 +6321,7 @@
         });
         if (!res.ok) {
           const d = await res.json();
-          showC3Msg(msg, 'err', '— ' + (d.message || 'Save failed.')); return;
+          showC3Msg(msg, 'err', (d.message || 'Save failed.')); return;
         }
         showC3Msg(msg, 'ok', '✓ Saved');
         document.getElementById('m-edit-date').value = '';
@@ -6324,7 +6331,7 @@
         document.getElementById('m-edit-clear').value = '';
         await mgRefreshStats();
       } catch {
-        showC3Msg(msg, 'err', '— Network error.');
+        showC3Msg(msg, 'err', 'Network error.');
       }
     }
     let _confirmCallback = null;
@@ -6351,7 +6358,7 @@
       document.getElementById('confirm-overlay').classList.remove('show');
       const msg = document.getElementById('m-delete-msg');
       if (!mgToken) {
-        showC3Msg(msg, 'err', '— No token. Cannot delete.'); return;
+        showC3Msg(msg, 'err', 'No token. Cannot delete.'); return;
       }
       try {
         const res = await fetch(`${API}/api/v1/links/${mgSlug}`, {
@@ -6364,7 +6371,7 @@
           localStorage.setItem('shrinkr_links', JSON.stringify(saved));
           links = saved;
           syncCount();
-          showC3Msg(msg, 'ok', '✓ Deleted — redirecting…');
+          showC3Msg(msg, 'ok', '✓ Deleted. Redirecting…');
           setTimeout(() => {
             if (_managePrevPage === 'home') {
               goHome();
@@ -6389,10 +6396,10 @@
           }, 1800);
         } else {
           const d = await res.json();
-          showC3Msg(msg, 'err', '— ' + (d.message || 'Delete failed.'));
+          showC3Msg(msg, 'err', (d.message || 'Delete failed.'));
         }
       } catch {
-        showC3Msg(msg, 'err', '— Network error.');
+        showC3Msg(msg, 'err', 'Network error.');
       }
     }
     let unlockSlug = null;
@@ -6421,7 +6428,7 @@
       const msg = document.getElementById('unlock-msg');
       const lbl = document.getElementById('unlock-btn-label');
       clearC3Msg(msg);
-      if (!password) { showC3Msg(msg, 'err', '— Enter a password.'); return; }
+      if (!password) { showC3Msg(msg, 'err', 'Enter a password.'); return; }
       lbl.textContent = 'Unlocking…';
       document.querySelector('#page-unlock .btn-primary').disabled = true;
       try {
@@ -6437,12 +6444,12 @@
           if (lockIcon) { lockIcon.classList.add('unlocked'); lockIcon.innerHTML = '&#128275;'; }
           setTimeout(() => { window.location.href = data.redirectUrl; }, 280);
         } else if (res.status === 401) {
-          showC3Msg(msg, 'err', '— Incorrect password.');
+          showC3Msg(msg, 'err', 'Incorrect password.');
         } else {
-          showC3Msg(msg, 'err', '— ' + (data.message || 'Failed.'));
+          showC3Msg(msg, 'err', (data.message || 'Failed.'));
         }
       } catch {
-        showC3Msg(msg, 'err', '— Cannot reach backend.');
+        showC3Msg(msg, 'err', "Can't reach Shrinkr right now.");
       } finally {
         lbl.textContent = 'Unlock →';
         document.querySelector('#page-unlock .btn-primary').disabled = false;
